@@ -17,7 +17,7 @@ status:
 superuser: true
 
 # Role/position/tagline
-role: M.Eng. Student in Information & Communication Engineering · Speech AI Researcher
+role: M.Eng. Student · Multimodal AI
 
 # Organizations/Affiliations to show in About widget
 organizations:
@@ -25,15 +25,15 @@ organizations:
     url: http://nelslip.ustc.edu.cn/
 
 # Short bio (displayed in user profile at end of posts)
-bio: My research focuses on text-to-speech, expressive & emotional speech synthesis, multimodal movie dubbing, and speech foundation models.
+bio: I work on audio generation, audio-visual understanding, and expressive speech synthesis.
 
 # Interests to show in About widget
 interests:
-  - Text-to-Speech (TTS) & Expressive Speech Synthesis
-  - Emotional & Controllable Speech Generation
-  - Multimodal Movie Dubbing
-  - Speech Foundation Models / Speech LLM
-  - Generative AI & Diffusion Models
+  - Audio-Visual Understanding
+  - Video-to-Audio Generation
+  - Expressive Speech & Movie Dubbing
+  - Multimodal Foundation Models
+  - AI Agents for Audio Generation
 
 # Education to show in About widget
 education:
@@ -56,9 +56,6 @@ social:
   - icon: envelope
     icon_pack: fas
     link: '/#contact'
-  - icon: graduation-cap # Alternatively, use `google-scholar` icon from `ai` icon pack
-    icon_pack: fas
-    link:
   - icon: orcid
     icon_pack: ai
     link: https://orcid.org/0009-0004-9050-5682
@@ -76,10 +73,10 @@ social:
 highlight_name: true
 ---
 
-Jiaxuan Liu is a Master's student at the **National Engineering Research Center of Speech and Language Information Processing (NERC-SLIP)**, University of Science and Technology of China. His research focuses on **text-to-speech** and **speech foundation models**, centering on **highly expressive, human-like, emotionally rich and controllable speech synthesis**, as well as **multimodal movie dubbing** and **speech foundation models**.
+I'm **Jiaxuan Liu (刘佳璇)**, a master's student at the University of Science and Technology of China. My research started with speech synthesis. These days I'm interested in how a model can watch a scene and work out what it should sound like.
 
-He is currently working with the **Xiaomi MiMo team**, contributing to **data construction and pre-training** for the next generation of speech foundation models on a corpus of **hundreds of millions of hours** of audio and video data.
+I work on **video-to-audio generation** and **audio-visual understanding** as an intern on Xiaomi's MiMo team. My work spans data preparation, pre-training, post-training, and evaluation.
 
-He has published **three first-author papers** in top international venues. **Fun-CineForge**, which he developed, has been open-sourced through Alibaba Tongyi's official speech repository and has received **over 10,000 downloads**.
+At Alibaba's Tongyi Lab, I led [FunCineForge](https://funcineforge.github.io/), a project on zero-shot movie dubbing, and built the CineDub dataset. My earlier work on [DiffStyleTTS](https://aclanthology.org/2025.coling-main.352/) and [UDDETTS](https://arxiv.org/abs/2505.10599) explored how to control prosody and emotion in synthetic speech.
 
-{style="text-align: justify;"}
+{{< staticref "uploads/resume.pdf" >}}Download my CV (PDF, 中文){{< /staticref >}}

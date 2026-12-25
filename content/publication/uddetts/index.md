@@ -3,15 +3,20 @@ title: 'UDDETTS: Unifying Discrete and Dimensional Emotions for Controllable Emo
 
 authors:
   - admin
-  - et al.
+  - Yang Xiang
+  - Han Zhao
+  - Xiangang Li
+  - Yingying Gao
+  - Shilei Zhang
+  - Zhenhua Ling
 
 date: '2025-09-01T00:00:00Z'
 doi: ''
 publishDate: '2026-06-11T00:00:00Z'
 
 publication_types: ['article']
-publication: 'Long paper (under review at *ICLR 2026*)'
-publication_short: 'ICLR 2026 (under review)'
+publication: '*arXiv:2505.10599*, 2025'
+publication_short: '*arXiv*, 2025'
 
 abstract: |-
   Recent LLM-based TTS models have achieved striking gains in expressive speech synthesis, yet they still struggle to produce **fine-grained, interpretable emotional speech**. Conventional methods rely on discrete emotion labels to control category and intensity, which cannot capture the complexity and continuity of human emotional perception. Moreover, the lack of large-scale emotional speech datasets with balanced distributions and fine-grained emotional annotations often causes overfitting and impedes effective emotion control.
@@ -32,11 +37,11 @@ featured: true
 
 links: []
 
-url_pdf: 'https://openreview.net/pdf?id=DuPYSaCiep'
+url_pdf: 'https://arxiv.org/pdf/2505.10599'
 url_code: 'https://anonymous.4open.science/w/UDDETTS'
 url_dataset: ''
 url_poster: ''
-url_project: 'https://openreview.net/forum?id=DuPYSaCiep'
+url_project: 'https://arxiv.org/abs/2505.10599'
 url_slides: ''
 url_source: ''
 url_video: ''

@@ -26,7 +26,7 @@ sections:
           location: Hefei, China
           date_start: '2024-09-03'
           date_end: ''
-          description: Research on text-to-speech, expressive & emotional synthesis, multimodal dubbing, and speech foundation models.
+          description: Research on expressive speech synthesis, movie dubbing, and audio-visual foundation models.
         - title: B.Eng. in Computer Science & Technology
           company: Northwestern Polytechnical University
           company_url: 'https://www.nwpu.edu.cn/'
@@ -53,20 +53,20 @@ sections:
       title: Research & Internship Experience
       date_format: Jan 2006
       items:
-        - title: Speech Foundation Model Pre-training Intern
+        - title: Research Intern in Audio and Multimodal AI
           company: Xiaomi · MiMo Team
           company_logo: xiaomi
           location: ''
           date_start: '2026-05-01'
           date_end: ''
-          description: Pre-training a speech foundation model on hundreds of millions of hours of data — multimodal understanding & unified audio synthesis.
-        - title: Algorithm Engineer Intern — Fun-CineForge
+          description: Working on video-to-audio generation and audio-visual understanding for MiMo Audio. My work includes reinforcement learning, evaluating how well sounds line up with video, and building agents for music and sound effects.
+        - title: Algorithm Engineer Intern — FunCineForge
           company: Alibaba Cloud · Tongyi Lab
           company_logo: aliyun
           location: ''
           date_start: '2025-07-01'
           date_end: '2026-05-01'
-          description: Led **Fun-CineForge** — a unified pipeline + multimodal model for zero-shot movie dubbing, plus the open-source **CineDub** dataset. Contributed to emotional-TTS training of CosyVoice3-0.5B. *(IJCAI–ECAI 2026 Oral, 10K+ downloads.)*
+          description: Led **FunCineForge** and built **CineDub**, an open dataset for movie dubbing. Presented the work at IJCAI–ECAI 2026 (oral and poster). Also prepared emotional speech data for CosyVoice3-0.5B.
         - title: NSFC Joint-Fund Project · UDDETTS
           company: USTC · NERC-SLIP
           company_url: 'http://nelslip.ustc.edu.cn/'
@@ -146,6 +146,7 @@ sections:
       subtitle: ''
       text: |-
         ### 🎓 Scholarships
+        - **National Scholarship for Graduate Students**, USTC · 2026
         - **Zenghua Special Scholarship**, USTC · 2025
         - **USTC 0006 Scholarship** · 2025
         - **Master's First-Class Academic Scholarship**, USTC · 2024, 2025
@@ -153,7 +154,7 @@ sections:
         - **National Inspirational Scholarship** · 2022, 2023
         - **Yajun Wu Special Scholarship**, NWPU · 2022
         - **First-Class Academic Scholarship**, NWPU · 2021, 2022, 2023
-        - **National Scholarship** · 2021
+        - **National Scholarship for Undergraduates**, NWPU · 2021
 
         ### 🏆 Competitions (Selected)
         - **Mathematical Contest in Modeling (MCM)** — Outstanding Winner · 2023
@@ -164,6 +165,7 @@ sections:
         - **NWPU Programming / Mathematics / Physics Experiment** — First Prize
 
         ### ✨ Other Honors
+        - **Outstanding Paper Award**, USTC Graduate Academic Forum · 2025
         - **Outstanding Communist Party Member**, USTC · 2025, 2026
         - **Granted Chinese Invention Patent** — Lightweight End-to-End Object Segmentation for Road-Damage Detection · 2025
         - **[Outstanding Graduate of NWPU](https://mp.weixin.qq.com/s/9-KtgJ1bb4zE3UM3gUthdA)** · 2024
@@ -193,7 +195,7 @@ sections:
       title: Contact
       subtitle: ''
       text: |-
-        Open to collaboration in speech synthesis, multimodal generation, and speech foundation models — feel free to reach out.
+        I'm happy to discuss collaborations in speech synthesis, audio-visual understanding, and audio generation.
       email: jxliu@mail.ustc.edu.cn
       phone: 18803383986
       address:
