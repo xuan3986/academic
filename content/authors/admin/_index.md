@@ -25,15 +25,15 @@ organizations:
     url: http://nelslip.ustc.edu.cn/
 
 # Short bio (displayed in user profile at end of posts)
-bio: I work on audio generation, audio-visual understanding, and expressive speech synthesis.
+bio: I study how agentic capabilities emerge in foundation models for audio-visual understanding and creative tasks.
 
 # Interests to show in About widget
 interests:
+  - Emergent Agentic Capabilities
+  - Multimodal Foundation Models
   - Audio-Visual Understanding
   - Video-to-Audio Generation
   - Expressive Speech & Movie Dubbing
-  - Multimodal Foundation Models
-  - AI Agents for Audio Generation
 
 # Education to show in About widget
 education:
@@ -56,6 +56,9 @@ social:
   - icon: envelope
     icon_pack: fas
     link: '/#contact'
+  - icon: google-scholar
+    icon_pack: ai
+    link: 'https://scholar.google.com/citations?user=19Cg4EcAAAAJ&hl=zh-CN'
   - icon: orcid
     icon_pack: ai
     link: https://orcid.org/0009-0004-9050-5682
@@ -73,9 +76,9 @@ social:
 highlight_name: true
 ---
 
-I'm **Jiaxuan Liu (刘佳璇)**, a master's student at the University of Science and Technology of China. My research started with speech synthesis. These days I'm interested in how a model can watch a scene and work out what it should sound like.
+I'm **Jiaxuan Liu (刘佳璇)**, a master's student at the University of Science and Technology of China. I study how **agentic capabilities emerge in foundation models** as they learn to understand and create audio and video.
 
-I work on **video-to-audio generation** and **audio-visual understanding** as an intern on Xiaomi's MiMo team. My work spans data preparation, pre-training, post-training, and evaluation.
+At **Xiaomi MiMo**, I'm responsible for the full technical stack behind **video-to-audio generation** and **audio-visual understanding** in our foundation models. I build data pipelines, synthesize training data, and handle pre-training, post-training, reinforcement learning, evaluation, and product design.
 
 At Alibaba's Tongyi Lab, I led [FunCineForge](https://funcineforge.github.io/), a project on zero-shot movie dubbing, and built the CineDub dataset. My earlier work on [DiffStyleTTS](https://aclanthology.org/2025.coling-main.352/) and [UDDETTS](https://arxiv.org/abs/2505.10599) explored how to control prosody and emotion in synthetic speech.
 

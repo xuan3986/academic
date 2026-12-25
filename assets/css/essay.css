@@ -90,22 +90,6 @@ article > :first-child { margin-top: 0; }
 p { margin: 0 0 1.15rem; }
 footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.35rem; }
 
-.takes {
-  margin: 1.6rem 0;
-  background: var(--note);
-  padding: 1.25rem 1.5rem;
-  border-inline-start: 3px solid var(--gold);
-  font-size: 1rem;
-  line-height: 1.55;
-}
-.takes figcaption, .takes small { color: var(--muted); font-size: .89rem; }
-.takes label { display: block; margin-top: .8rem; }
-.takes input { display: block; width: 100%; margin: .1rem 0; height: 2.5rem; cursor: pointer; accent-color: var(--accent); }
-.takes output { display: block; font-variant-numeric: tabular-nums; margin-bottom: .4rem; }
-.takes strong, .takes b { color: var(--accent); }
-.takes strong { font-size: 1.3em; }
-.takes output span { white-space: nowrap; }
-
 @media (max-width: 960px) {
   main { max-width: 50rem; padding: 1.2rem 1.2rem 4rem; }
   .reading { display: block; margin-top: 1.25rem; }
@@ -115,7 +99,6 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.35r
 @media (max-width: 640px) {
   body, body:lang(zh) { font-size: 1rem; line-height: 1.82; }
   .lead { font-size: 1.06rem; }
-  .takes { padding: 1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -124,6 +107,6 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.35r
   :root { color-scheme: light; --paper: white; --ink: black; --muted: #444; --accent: black; }
   main { padding: 0; }
   .reading { display: block; }
-  aside, .masthead, .takes, footer a { display: none; }
+  aside, .masthead, footer a { display: none; }
   h2 { break-after: avoid; }
 }

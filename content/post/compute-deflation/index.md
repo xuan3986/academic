@@ -1,69 +1,53 @@
 ---
-title: Where do the saved GPU hours go?
+title: Recursive self-improvement and compute deflation
 date: '2026-12-25'
 layout: essay
 url: /articles/compute-deflation/
 authors: [admin]
-tags: [AI, Speech Synthesis, Recursive Self-Improvement]
+tags: [AI, Compute Deflation, Recursive Self-Improvement]
 categories: [个人观察]
-summary: "If I could dub a scene tomorrow with half the GPU time, I know what I’d do with the other half. I’d dub the same scene again."
+summary: "It takes less compute to train a model to a given level of performance or to do a job equally well. For now, labs can use the savings to run more experiments. If growth in research spending slows, growth in compute demand will increasingly depend on new tasks customers keep paying for."
 links:
   - name: 中文版
     url: articles/compute-deflation/zh/
     hreflang: zh-CN
-note: "I started thinking about this after reading FUNDA’s work on recursive self-improvement and compute deflation. The scene and its GPU budget are invented."
+note: "Reading notes on FUNDA’s report on recursive self-improvement and compute deflation. The spending estimates and outlook are FUNDA’s."
 ---
 
-## One more take {#takes}
+## How AI helps build the next model {#rsi}
 
-A phone rings. A man answers, hangs up and puts the phone face down on the table. The camera cuts to his wife.
+Researchers are often among the first people to use a new model. They ask it to write code, improve the software that runs training, and test ideas for its successor. The next model can help with the next round of research. FUNDA calls this feedback loop recursive self-improvement (RSI).
 
-“Who was that?”
+An AI assistant can catch a failing training run early and save days of GPU time. The same assistant lets one researcher supervise more experiments, including ideas that used to cost too much to test. **Each experiment can take less compute while the lab as a whole uses more.**
 
-“Nobody.”
+## What a single training run leaves out {#research}
 
-Try reading the reply twice. Once, start talking almost before she finishes the question. Then leave half a second of silence.
+Suppose a lab tries three training recipes. It stops one halfway through, finishes a second for comparison and releases the third. If each full run would take the same amount of compute, the lab has paid for two and a half runs. The one that led to the release accounts for just 40% of the total.
 
-I find myself watching her face during that half second. The line is one word long, the speaker is off camera, and somehow it’s the most interesting dubbing problem in the scene.
+There’s more to count. During reinforcement learning, a model may try the same problem many times. Labs also run models to generate training data, score answers and evaluate new versions. All of that is inference, well before the first customer pays to use the model.
 
-When I hear the phrase *compute deflation*, this is where my mind goes. Suppose we can now produce a take of the same quality on the same hardware in half the GPU time. How much of that saving would we actually keep?
+FUNDA used Anthropic’s cost of revenue to estimate the cost of serving paying customers. On that measure, service costs grew more slowly than revenue. Most of the increase in compute spending fell into a broad training and research category that also included employees’ usage and free users.
 
-Say there are 100 lines in a script. A take used to cost two GPU-seconds. Now it costs one. I’m happy with the first take on 80 lines. On the other 20, I’d like to hear five more versions of each. That brings me right back to 200 GPU-seconds. And I’ve just given somebody an extra hundred takes to listen to.
+## How cheaper inference feeds back into training {#efficiency}
 
-{{< takes >}}
+The price per token can stay flat while the price of getting a job done falls. A better model may finish in fewer steps, with fewer retries. The provider can also reuse earlier computations for repeated inputs and train smaller models to handle routine requests. The customer’s bill and the provider’s GPU time can fall at different rates.
 
-The number I’d put in a dubbing benchmark is **GPU time per finished minute of dialogue**. Charge every discarded take to the minute that made the cut. A model that finally gets a character’s name right on the first try could do well here even if it generates speech at exactly the same speed. The studio’s bill is another matter. On a flat monthly plan it could stay exactly where it was.
+Cheaper inference also lowers the cost of generating training examples and running reinforcement learning trials. Labs can train more efficiently by activating only part of a model at a time, building several releases on one base model and running experiments when customer traffic is low. Together, these improvements reduce the compute needed for a given result. That’s compute deflation.
 
-## Why train a worse model? {#runs}
+## Why the report singles out 2028 {#capacity}
 
-There’s a table in our [FunCineForge paper](https://www.ijcai.org/proceedings/2026/0654.pdf) that I like for a slightly odd reason. Most of the rows describe models I wouldn’t want to use.
+Competition gives labs a reason to reserve capacity early. FUNDA expects spending to remain high in 2027. In its analysis of Anthropic’s contracts, much of the capacity already on order is scheduled to come online in 2027 and 2028.
 
-In one experiment we took away the explicit information about who speaks when, along with the associated training objective. In scenes with several speakers, the error we measured at the boundaries of their lines (SBFE) went from 0.078 to 0.389. Lower is better. Think of the last word of her question getting clipped as his reply comes in.
+**The date comes from the delivery schedule.** By then, better software could also let existing machines handle more experiments. If the extra experiments keep giving labs a clear lead, another round of large orders could follow. If research budgets grow more slowly, new paying customers will have to make up the difference to sustain the pace of growth.
 
-That row in Table 3 cost us GPU time. It helped answer a question that another hundred samples from the full model would have left open. Was it worth all the trouble of labeling who spoke when?
+## From drafting replies to issuing refunds {#demand}
 
-I read [Table 1 of the DeepSeek-V3 report](https://arxiv.org/pdf/2412.19437v2) with that in mind. The authors put the official training run at 2.788 million H800 GPU-hours. A few lines below the table they explain that the figure excludes their earlier experiments on architecture, algorithms and data. If I had to budget for a new model, that’s the part I’d find hardest to estimate. How many tries will it take to find the recipe?
+Consider the report’s example of a support team handling 10,000 tickets a day. It calls a model once per ticket to draft a reply. If GPU time per call halves, the team would need 20,000 tickets a day to use as much compute as before.
 
-## One percent off the next run {#research}
+The volume of tickets could also stay flat. Suppose the model now handles refunds on a third of them. Checking the order, tracking the shipment, deciding eligibility and confirming the refund take four calls in total. The other two thirds still take one call apiece. That averages two calls per ticket. At half the GPU time per call, total usage is back where it started. The GPU can serve other requests while the model waits for a shipping update, so the time a refund takes tells us little about how long it occupied a GPU.
 
-Even before anybody gets to try a new model, the lab has already done a fair amount of inference. A model generates training examples. Another scores them. In reinforcement learning the model may attempt the same problem many times before a single update. A cheaper forward pass stretches the research budget too.
+Connecting order, shipping and payment systems and granting access takes longer than starting another experiment. If labs slow their expansion before customers put enough of these services into daily use, growth in compute demand could slow too.
 
-One small piece of recursive self-improvement (RSI) that I find convincing is [AlphaEvolve](https://arxiv.org/abs/2506.13131). Google DeepMind used a system powered by Gemini to find a better way to split up matrix multiplications in Gemini training. The team reported a 23% speedup for the kernel and a 1% reduction in overall training time.
+Hardware orders depend on what happens at the busiest hour. For GPUs, what matters is how many jobs run at once and how many each chip can handle. For memory and storage, it matters how much context each job needs and how long the system keeps it.
 
-The 1% is the interesting number to me. You spend compute up front searching for the improvement. Then every run that uses it gets a little cheaper, even the ones you abandon halfway through. Get the next model trained a little sooner and it can start looking for the next improvement. How far that loop can take you depends a lot on how you tell a good idea from a bad one.
-
-I’d be quite happy to let a program try thousands of ways to tile a matrix. Give it a clock and a correctness check and it can make a decent choice. Give it a thousand readings of “Nobody” and a word error rate, and it might hand me a thousand-way tie.
-
-## Will they dub season two? {#demand}
-
-Back in {{< staticref "articles/ai-thinking.html" >}}June{{< /staticref >}} I wrote about how a tight compute budget limits the experiments you get to run. Give a research group a free afternoon on a cluster and I suspect they’ll have a use for it by lunchtime. The experiment that narrowly missed the cut yesterday is still sitting there.
-
-A dubbing studio has a different calendar. Once the editor locks the soundtrack, a million more people can watch the film without the model doing another second of work. Even if the studio spends every saved GPU-hour on retakes, the machine is only as busy as it used to be.
-
-What would get me interested is a whole shelf of old shows that were never dubbed because the audience for each language was too small. If the economics change, a studio might commission the first season in a new language. I’d watch for the order for season two. By then they’ve paid for the retakes, the listening time and the mix. They know how many people came back.
-
-By the time a batch of new GPUs arrives, the software running on the old ones may already be doing twice as much useful work. I’d pay attention when the rental contracts come up for renewal. If the easy experiments have run their course by then, will there be enough paying customers on their second season to keep the new machines busy?
-
-As for the extra hundred takes, I’ve changed my mind a bit. I’d start by showing the editor two cuts. Same recording of “Nobody” in both. Move it half a second down the timeline.
-
-I want to see if I still believe him.
+I’d watch two things after the current orders are filled. How much more capacity do labs book? And beyond coding, how many tasks will customers keep paying AI to handle from start to finish?

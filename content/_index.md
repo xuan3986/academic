@@ -59,7 +59,7 @@ sections:
           location: ''
           date_start: '2026-05-01'
           date_end: ''
-          description: Working on video-to-audio generation and audio-visual understanding for MiMo Audio. My work includes reinforcement learning, evaluating how well sounds line up with video, and building agents for music and sound effects.
+          description: Responsible for video-to-audio generation and audio-visual understanding in MiMo’s foundation models, from data pipelines and synthetic training data to model training, reinforcement learning, evaluation, and product design. My research explores how these models develop agentic capabilities on creative tasks.
         - title: Algorithm Engineer Intern — FunCineForge
           company: Alibaba Cloud · Tongyi Lab
           company_logo: aliyun
