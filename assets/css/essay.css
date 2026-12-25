@@ -57,7 +57,7 @@ h1 {
   letter-spacing: -.035em;
   margin: 1rem 0 1.3rem;
 }
-h1:lang(zh) { font-size: clamp(1.65rem, 8.45vw, 3.85rem); letter-spacing: 0; line-height: 1.25; }
+h1:lang(zh) { font-size: clamp(1.55rem, 7.1vw, 3.85rem); letter-spacing: 0; line-height: 1.25; }
 .lead { color: var(--muted); font-size: 1.17rem; margin: 0; text-wrap: balance; }
 .reading {
   display: grid;
@@ -88,6 +88,17 @@ h2 {
 }
 article > :first-child { margin-top: 0; }
 p { margin: 0 0 1.15rem; }
+article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .95em;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  margin: 1.4rem 0;
+}
+th, td { padding: .65rem .8rem; border-bottom: 1px solid var(--line); }
+th { color: var(--accent); background: var(--note); }
+article table :is(td, th):last-child { text-align: right; }
 footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.35rem; }
 
 @media (max-width: 960px) {
@@ -99,6 +110,8 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.35r
 @media (max-width: 640px) {
   body, body:lang(zh) { font-size: 1rem; line-height: 1.82; }
   .lead { font-size: 1.06rem; }
+  th, td { padding: .5rem .3rem; }
+  article table { font-size: .875rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -109,4 +122,5 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.35r
   .reading { display: block; }
   aside, .masthead, footer a { display: none; }
   h2 { break-after: avoid; }
+  table { break-inside: avoid; }
 }
