@@ -1,28 +1,45 @@
 {{- $zh := eq .Page.Params.essay_lang "zh-CN" -}}
-<figure class="patch-demo">
-  <input type="checkbox" id="mark-patches">
+{{- $caption := cond $zh "方块相对网格的位置" "Position of the square within the grid" -}}
+<figure class="patch-demo" id="patch-demo" aria-label="{{ $caption }}">
+  <input type="checkbox" id="mark-patches" checked>
   <label for="mark-patches">{{ if $zh }}标出差异超过 0.05 的格子{{ else }}Mark differences above 0.05{{ end }}</label>
   <div class="pair">
     {{ range $offset := slice 0 1 }}
       <div>
-        {{/* A 96px crop starting at (32, 32). The square has grayscale 132 on a 96 background. */}}
+        {{/* A 96px crop starting at (32, 32), away from the two frame corners. */}}
         <svg viewBox="0 0 96 96" role="img">
-          <title>{{ if $offset }}{{ if $zh }}方块向右和向下各挪一像素，有七格超过阈值{{ else }}A one-pixel shift in both directions puts seven patches above the threshold{{ end }}{{ else }}{{ if $zh }}方块与格线对齐，四格均匀变亮，没有格子超过阈值{{ else }}Four aligned patches brighten uniformly. None passes the threshold{{ end }}{{ end }}</title>
+          <title>{{ if $offset }}{{ if $zh }}偏移后的方块{{ else }}Shifted square{{ end }}{{ else }}{{ if $zh }}与网格对齐的方块{{ else }}Square aligned to the grid{{ end }}{{ end }}</title>
           <rect width="96" height="96" fill="#606060"/>
-          <rect x="{{ $offset }}" y="{{ $offset }}" width="64" height="64" fill="#848484"/>
+          <rect class="square" x="{{ $offset }}" y="{{ $offset }}" width="64" height="64" fill="#848484"/>
           <path d="M32 0V96 M64 0V96 M0 32H96 M0 64H96" fill="none" stroke="white" stroke-width=".45" stroke-dasharray="2 2"/>
           {{ if $offset }}
             <g fill="#ffd681" stroke="#553500" stroke-width=".6">
-              {{ range $k := slice 0 1 2 3 5 6 7 }}
-                <circle cx="{{ add 16 (mul (mod $k 3) 32) }}" cy="{{ add 16 (mul (div $k 3) 32) }}" r="2.6"/>
+              {{ range $k := seq 0 8 }}
+                <circle cx="{{ add 16 (mul (mod $k 3) 32) }}" cy="{{ add 16 (mul (div $k 3) 32) }}" r="2.6"{{ if or (eq $k 4) (eq $k 8) }} display="none"{{ end }}/>
               {{ end }}
             </g>
           {{ end }}
         </svg>
-        {{ if $offset }}{{ if $zh }}偏移 1 像素{{ else }}Shifted by 1 px{{ end }}{{ else }}{{ if $zh }}对齐网格{{ else }}Aligned{{ end }}{{ end }}
-        <strong>{{ if $offset }}7{{ else }}0{{ end }}{{ if $zh }} 格{{ else }} patches{{ end }}</strong>
+        {{ if $offset }}{{ if $zh }}偏移后{{ else }}After shifting{{ end }}{{ else }}{{ if $zh }}对齐网格{{ else }}Aligned{{ end }}{{ end }}
+        <strong>{{ if $offset }}<span id="changed-count">7</span>{{ else }}0{{ end }}{{ if $zh }} 格{{ else }} patches{{ end }}</strong>
       </div>
     {{ end }}
   </div>
-  <figcaption>{{ if $zh }}虚线划出每个 32 × 32 像素的格子。两图都只放大了方块附近的区域。{{ else }}Enlarged crops with 32 × 32 pixel grid lines. The square has the same area and brightness in both.{{ end }}</figcaption>
+  <div class="shift-controls" hidden>
+    <label for="shift-x">{{ if $zh }}向右{{ else }}Right{{ end }}
+      <input id="shift-x" type="range" min="0" max="31" value="1">
+      <span><output for="shift-x">1</output> px</span>
+    </label>
+    <label for="shift-y">{{ if $zh }}向下{{ else }}Down{{ end }}
+      <input id="shift-y" type="range" min="0" max="31" value="1">
+      <span><output for="shift-y">1</output> px</span>
+    </label>
+    <button type="button" data-offset="0,0">{{ if $zh }}对齐{{ else }}Align{{ end }}</button>
+    <button type="button" data-offset="1,1">{{ if $zh }}各移 1 像素{{ else }}Shift both by 1{{ end }}</button>
+    <button type="button" data-offset="16,16">{{ if $zh }}各移半格{{ else }}Half a patch{{ end }}</button>
+    <p aria-live="polite">{{ if $zh }}第二帧预计保留 <b id="kept-count">9</b> 格，比对齐时多用 <b id="extra-tokens">8</b> 个 token。{{ else }}The second frame would keep <b id="kept-count">9</b> patches, <b id="extra-tokens">8</b> more tokens than the aligned case.{{ end }}</p>
+  </div>
+  <figcaption>{{ if $zh }}图中放大了方块附近的九格。计数包含图外固定保留的两角。位移结果按 SSIM 公式在本地计算。{{ else }}The crop shows nine patches. The total includes two fixed corners outside the crop. The offset estimates use the SSIM formula locally.{{ end }}</figcaption>
 </figure>
+{{- $script := resources.Get "js/astra-grid.js" | minify | fingerprint -}}
+<script defer src="{{ $script.RelPermalink }}"></script>

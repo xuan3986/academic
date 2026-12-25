@@ -2,6 +2,7 @@
 {{- $zh := eq $lang "zh-CN" -}}
 {{- $author := (site.GetPage "/authors/admin").Title -}}
 {{- $css := resources.Get "css/essay.css" | minify | fingerprint -}}
+{{- $toc := resources.Get "js/essay-toc.js" | minify | fingerprint -}}
 <!doctype html>
 <html lang="{{ $lang }}">
 <head>
@@ -20,6 +21,7 @@
     {{ if .hreflang }}<link rel="alternate" hreflang="{{ .hreflang }}" href="{{ .url | absURL }}">{{ end }}
   {{ end }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <script defer src="{{ $toc.RelPermalink }}"></script>
 </head>
 <body>
   <main id="top">
@@ -37,7 +39,7 @@
     <div class="reading">
       <aside>
         <details open>
-          <summary>{{ if $zh }}阅读路径{{ else }}On this page{{ end }}</summary>
+          <summary>{{ if $zh }}阅读路径{{ else }}On this page{{ end }}<span class="position" aria-hidden="true"></span></summary>
           {{ .TableOfContents }}
         </details>
       </aside>
@@ -49,10 +51,5 @@
       </article>
     </div>
   </main>
-  <script>
-    if (matchMedia('(max-width: 960px)').matches) {
-      document.querySelector('aside details').open = false;
-    }
-  </script>
 </body>
 </html>
