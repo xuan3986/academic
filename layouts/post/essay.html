@@ -1,0 +1,59 @@
+{{- $lang := .Params.essay_lang | default "en" -}}
+{{- $zh := eq $lang "zh-CN" -}}
+{{- $author := (site.GetPage "/authors/admin").Title -}}
+{{- $css := resources.Get "css/essay.css" | minify | fingerprint -}}
+<!doctype html>
+<html lang="{{ $lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} · {{ $author }}</title>
+  <meta name="author" content="{{ $author }}">
+  <meta name="description" content="{{ .Description | default .Params.summary }}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ .Params.summary }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" hreflang="{{ $lang }}" href="{{ .Permalink }}">
+  {{ range .Params.links }}
+    {{ if .hreflang }}<link rel="alternate" hreflang="{{ .hreflang }}" href="{{ .url | absURL }}">{{ end }}
+  {{ end }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+</head>
+<body>
+  <main id="top">
+    <nav class="masthead" aria-label="{{ if $zh }}网站导航{{ else }}Site navigation{{ end }}">
+      <a href="{{ site.Home.RelPermalink }}#posts">← {{ if $zh }}全部文章{{ else }}Articles{{ end }}</a>
+      {{ range .Params.links }}
+        {{ if .hreflang }}<a href="{{ .url | relURL }}" lang="{{ .hreflang }}" hreflang="{{ .hreflang }}">{{ .name }}</a>{{ end }}
+      {{ end }}
+    </nav>
+    <header>
+      <p class="meta">{{ $author }} · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ if $zh }}{{ .Date.Format "2006 年 1 月 2 日" }}{{ else }}{{ .Date.Format "January 2, 2006" }}{{ end }}</time></p>
+      <h1>{{ .Title }}</h1>
+      <p class="lead">{{ .Params.summary }}</p>
+    </header>
+    <div class="reading">
+      <aside>
+        <details open>
+          <summary>{{ if $zh }}阅读路径{{ else }}On this page{{ end }}</summary>
+          {{ .TableOfContents }}
+        </details>
+      </aside>
+      <article>
+        {{ .Content }}
+        <footer>
+          {{ with .Params.note }}<p>{{ . }}</p>{{ end }}
+          <a href="#top">{{ if $zh }}回到开头{{ else }}Back to top{{ end }} ↑</a>
+        </footer>
+      </article>
+    </div>
+  </main>
+  <script>
+    if (matchMedia('(max-width: 960px)').matches) {
+      document.querySelector('aside details').open = false;
+    }
+  </script>
+</body>
+</html>

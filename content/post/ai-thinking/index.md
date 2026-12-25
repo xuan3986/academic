@@ -16,6 +16,7 @@ date: '2026-06-12'
 lastmod: '2026-06-12'
 draft: false
 featured: false
+reading_time: false
 
 # Clicking the listing card opens the mirrored HTML on this site (Netlify
 # serves it inline; the original OSS object forces download).
