@@ -101,6 +101,23 @@ th { color: var(--accent); background: var(--note); }
 article table :is(td, th):last-child { text-align: right; }
 footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.35rem; }
 
+.patch-demo {
+  margin: 1.8rem 0;
+  padding: 1rem;
+  background: var(--note);
+  text-align: center;
+  font-size: .95rem;
+  line-height: 1.5;
+}
+.patch-demo label { display: inline-block; cursor: pointer; padding: .5rem .15rem; }
+.patch-demo input { accent-color: var(--accent); vertical-align: middle; }
+.patch-demo .pair { display: flex; gap: 6%; justify-content: center; margin: .6rem 0 1rem; }
+.patch-demo .pair > div { width: min(47%, 240px); }
+.patch-demo svg { display: block; width: 100%; margin-bottom: .6rem; }
+.patch-demo input:not(:checked) ~ .pair :is(g, strong) { visibility: hidden; }
+.patch-demo strong { color: var(--accent); display: block; }
+.patch-demo figcaption { color: var(--muted); font-size: .9em; }
+
 @media (max-width: 960px) {
   main { max-width: 50rem; padding: 1.2rem 1.2rem 4rem; }
   .reading { display: block; margin-top: 1.25rem; }
@@ -123,4 +140,6 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.35r
   aside, .masthead, footer a { display: none; }
   h2 { break-after: avoid; }
   table { break-inside: avoid; }
+  .patch-demo { break-inside: avoid; }
+  .patch-demo input, .patch-demo label { display: none; }
 }

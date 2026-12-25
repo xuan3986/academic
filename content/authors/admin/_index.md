@@ -81,5 +81,3 @@ I'm **Jiaxuan Liu (刘佳璇)**, a master's student at the University of Science
 At **Xiaomi MiMo**, I'm responsible for the full technical stack behind **video-to-audio generation** and **audio-visual understanding** in our foundation models. I build data pipelines, synthesize training data, and handle pre-training, post-training, reinforcement learning, evaluation, and product design.
 
 At Alibaba's Tongyi Lab, I led [FunCineForge](https://funcineforge.github.io/), a project on zero-shot movie dubbing, and built the CineDub dataset. My earlier work on [DiffStyleTTS](https://aclanthology.org/2025.coling-main.352/) and [UDDETTS](https://arxiv.org/abs/2505.10599) explored how to control prosody and emotion in synthetic speech.
-
-{{< staticref "uploads/resume.pdf" >}}Download my CV (PDF, 中文){{< /staticref >}}

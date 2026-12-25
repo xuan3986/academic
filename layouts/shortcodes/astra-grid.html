@@ -1,0 +1,28 @@
+{{- $zh := eq .Page.Params.essay_lang "zh-CN" -}}
+<figure class="patch-demo">
+  <input type="checkbox" id="mark-patches">
+  <label for="mark-patches">{{ if $zh }}标出差异超过 0.05 的格子{{ else }}Mark differences above 0.05{{ end }}</label>
+  <div class="pair">
+    {{ range $offset := slice 0 1 }}
+      <div>
+        {{/* A 96px crop starting at (32, 32). The square has grayscale 132 on a 96 background. */}}
+        <svg viewBox="0 0 96 96" role="img">
+          <title>{{ if $offset }}{{ if $zh }}方块向右和向下各挪一像素，有七格超过阈值{{ else }}A one-pixel shift in both directions puts seven patches above the threshold{{ end }}{{ else }}{{ if $zh }}方块与格线对齐，四格均匀变亮，没有格子超过阈值{{ else }}Four aligned patches brighten uniformly. None passes the threshold{{ end }}{{ end }}</title>
+          <rect width="96" height="96" fill="#606060"/>
+          <rect x="{{ $offset }}" y="{{ $offset }}" width="64" height="64" fill="#848484"/>
+          <path d="M32 0V96 M64 0V96 M0 32H96 M0 64H96" fill="none" stroke="white" stroke-width=".45" stroke-dasharray="2 2"/>
+          {{ if $offset }}
+            <g fill="#ffd681" stroke="#553500" stroke-width=".6">
+              {{ range $k := slice 0 1 2 3 5 6 7 }}
+                <circle cx="{{ add 16 (mul (mod $k 3) 32) }}" cy="{{ add 16 (mul (div $k 3) 32) }}" r="2.6"/>
+              {{ end }}
+            </g>
+          {{ end }}
+        </svg>
+        {{ if $offset }}{{ if $zh }}偏移 1 像素{{ else }}Shifted by 1 px{{ end }}{{ else }}{{ if $zh }}对齐网格{{ else }}Aligned{{ end }}{{ end }}
+        <strong>{{ if $offset }}7{{ else }}0{{ end }}{{ if $zh }} 格{{ else }} patches{{ end }}</strong>
+      </div>
+    {{ end }}
+  </div>
+  <figcaption>{{ if $zh }}虚线划出每个 32 × 32 像素的格子。两图都只放大了方块附近的区域。{{ else }}Enlarged crops with 32 × 32 pixel grid lines. The square has the same area and brightness in both.{{ end }}</figcaption>
+</figure>

@@ -6,48 +6,67 @@ url: /articles/compute-deflation/
 authors: [admin]
 tags: [AI, Compute Deflation, Recursive Self-Improvement]
 categories: [个人观察]
-summary: "It takes less compute to train a model to a given level of performance or to do a job equally well. For now, labs can use the savings to run more experiments. If growth in research spending slows, growth in compute demand will increasingly depend on new tasks customers keep paying for."
+summary: "If an experiment took half as much GPU time tomorrow, most researchers could tell you what they’d do with the other half. If answering a support ticket took half as much GPU time, where would the support team find twice as many tickets?"
 links:
   - name: 中文版
     url: articles/compute-deflation/zh/
     hreflang: zh-CN
-note: "Reading notes on FUNDA’s report on recursive self-improvement and compute deflation. The spending estimates and outlook are FUNDA’s."
 ---
 
-## How AI helps build the next model {#rsi}
+## A free day on a thousand GPUs {#rsi}
 
-Researchers are often among the first people to use a new model. They ask it to write code, improve the software that runs training, and test ideas for its successor. The next model can help with the next round of research. FUNDA calls this feedback loop recursive self-improvement (RSI).
+Suppose a training run on a thousand GPUs starts going wrong on Saturday morning. An AI assistant spots the problem and helps the researcher stop the run a day earlier. That saves 24,000 GPU-hours.
 
-An AI assistant can catch a failing training run early and save days of GPU time. The same assistant lets one researcher supervise more experiments, including ideas that used to cost too much to test. **Each experiment can take less compute while the lab as a whole uses more.**
+How long do those GPUs sit idle?
 
-## What a single training run leaves out {#research}
+If there’s a queue of experiments, probably very little time at all. And once an assistant can write training code, track down errors and make sense of the results, each researcher can pursue more ideas at once. An experiment that looked too expensive a month ago might now be worth a try.
 
-Suppose a lab tries three training recipes. It stops one halfway through, finishes a second for comparison and releases the third. If each full run would take the same amount of compute, the lab has paid for two and a half runs. The one that led to the release accounts for just 40% of the total.
+The people who train a model are often among its first users. They put it to work improving the way they train its successor. When the next model arrives, it can help them do that again. That’s the part of recursive self-improvement (RSI) I find easiest to picture.
 
-There’s more to count. During reinforcement learning, a model may try the same problem many times. Labs also run models to generate training data, score answers and evaluate new versions. All of that is inference, well before the first customer pays to use the model.
+**Compute deflation means it takes less computation to reach the same level of model performance or finish a task to the same standard.** A lab can get more efficient by that measure and still use more GPUs every year.
 
-FUNDA used Anthropic’s cost of revenue to estimate the cost of serving paying customers. On that measure, service costs grew more slowly than revenue. Most of the increase in compute spending fell into a broad training and research category that also included employees’ usage and free users.
+## How many tries went into the model that shipped? {#research}
 
-## How cheaper inference feeds back into training {#efficiency}
+Would more code in the training data make a model a better programmer? Suppose it worked on a small model. Would it still work at full scale? And what happens to the skills the model learned from the data we took out to make room for code?
 
-The price per token can stay flat while the price of getting a job done falls. A better model may finish in fewer steps, with fewer retries. The provider can also reuse earlier computations for repeated inputs and train smaller models to handle routine requests. The customer’s bill and the provider’s GPU time can fall at different rates.
+Waiting for a full training run to finish before trying a different mix might cost a month. A lab with enough capacity can try its most promising recipes in parallel. Say one run stops halfway through, another finishes as a control and a third produces the model that ships. At the same cost per full run, the lab has paid for two and a half runs. The one that shipped accounts for 40% of that total.
 
-Cheaper inference also lowers the cost of generating training examples and running reinforcement learning trials. Labs can train more efficiently by activating only part of a model at a time, building several releases on one base model and running experiments when customer traffic is low. Together, these improvements reduce the compute needed for a given result. That’s compute deflation.
+Then there’s post-training. To learn to fix a piece of code, a model reads the files, makes an edit, runs tests and tries again if the tests fail. In reinforcement learning it may try the same problem many times before there are enough results for a single update to its weights.
 
-## Why the report singles out 2028 {#capacity}
+Each attempt involves inference. So does generating training data, grading answers and evaluating different versions of a model. Long before the first customer sends a request, a research lab is already a substantial user of its own inference service.
 
-Competition gives labs a reason to reserve capacity early. FUNDA expects spending to remain high in 2027. In its analysis of Anthropic’s contracts, much of the capacity already on order is scheduled to come online in 2027 and 2028.
+## A flat token price can hide a cheaper task {#efficiency}
 
-**The date comes from the delivery schedule.** By then, better software could also let existing machines handle more experiments. If the extra experiments keep giving labs a clear lead, another round of large orders could follow. If research budgets grow more slowly, new paying customers will have to make up the difference to sustain the pace of growth.
+One coding assistant makes an edit that passes the tests on the first try. Another reads the errors, opens several files again and spends three more rounds on the fix. At identical prices per million tokens, the two bills can be quite different.
 
-## From drafting replies to issuing refunds {#demand}
+The provider has a separate calculation to make. If the instructions and code at the start of a request stay the same, it can reuse earlier computations. A smaller model can learn routine tasks from a larger one and handle them at a lower cost. Faster software lets each GPU serve more requests.
 
-Consider the report’s example of a support team handling 10,000 tickets a day. It calls a model once per ticket to draft a reply. If GPU time per call halves, the team would need 20,000 tickets a day to use as much compute as before.
+I try to keep three numbers separate here. How many tokens did the customer use? How much did they pay? How long were the GPUs busy? More cache hits and a shift to smaller models can let token volume grow quickly while the bill barely moves and the same machines keep up.
 
-The volume of tickets could also stay flat. Suppose the model now handles refunds on a third of them. Checking the order, tracking the shipment, deciding eligibility and confirming the refund take four calls in total. The other two thirds still take one call apiece. That averages two calls per ticket. At half the GPU time per call, total usage is back where it started. The GPU can serve other requests while the model waits for a shipping update, so the time a refund takes tells us little about how long it occupied a GPU.
+If revenue grows faster than the cost of serving paying customers, that leaves more room for research. It’s easy to overestimate how much actually goes into training. Subtract the cost of serving paying customers from a lab’s total compute bill and the remainder still includes internal use and free accounts.
 
-Connecting order, shipping and payment systems and granting access takes longer than starting another experiment. If labs slow their expansion before customers put enough of these services into daily use, growth in compute demand could slow too.
+The savings carry over into research. Cheaper inference buys more attempts at a reinforcement learning task. Several releases can share a base model. A sparse model can activate just a fraction of its parameters for each token. When customer traffic is low, the lab can put spare capacity to work generating data.
 
-Hardware orders depend on what happens at the busiest hour. For GPUs, what matters is how many jobs run at once and how many each chip can handle. For memory and storage, it matters how much context each job needs and how long the system keeps it.
+## From drafting a reply to issuing a refund {#demand}
 
-I’d watch two things after the current orders are filled. How much more capacity do labs book? And beyond coding, how many tasks will customers keep paying AI to handle from start to finish?
+Back to the support team. It handles 10,000 tickets a day, with one model call per ticket to draft a reply. Halve the GPU time per call and the same machines can draft 20,000 replies. Customers still send in 10,000 tickets.
+
+What if the model could issue refunds too? It would need to look up the order, check the shipment, decide whether the purchase qualifies and confirm the money went back to the customer.
+
+Take three tickets. Two still need a single call each. The third takes four calls to handle the refund. That makes six calls for three tickets, or two per ticket. **Twice as many calls at half the GPU time per call brings total usage right back to where it started.**
+
+In practice, I’d measure the time the GPU actually spent on each ticket. During a ten-second wait for a shipping update it could serve other requests. An agent can spend half an hour on a task and occupy a GPU for a small fraction of that time.
+
+The harder part is getting the company ready. Drafting a reply takes access to the customer’s message and the returns policy. Moving money means connecting order, shipping and payment systems, granting permissions and deciding which exceptions need a person. A lab can put spare GPUs to work tonight. A business has to get through all of that before cheaper inference translates into more work for the model.
+
+## The orders I’ll watch after 2028 {#capacity}
+
+I expect labs to keep booking capacity well in advance through 2027. Getting a new model a month earlier gives the researchers building its successor a month’s head start.
+
+Delivery dates matter too. Anthropic’s [agreement with Google and Broadcom](https://www.anthropic.com/news/google-broadcom-partnership-compute), for instance, calls for new capacity to start coming online in 2027. Much of what gets installed in 2027 and 2028 will reflect decisions made years earlier. The next orders will tell us more about the returns labs expect from another round of experiments.
+
+Different hardware has different drivers. For GPUs, it matters how many requests arrive together at peak times and how many each chip can serve. For memory and storage, it matters how much context each task needs and how long it stays around. Keep four times as many tasks in cache at one eighth the space per task and the cache takes up half as much space.
+
+As long as more experiments buy a meaningful lead, labs have good reason to expand. The interesting possibility is a gap in timing. Research budgets could start growing more slowly while businesses are still figuring out which jobs beyond coding they can hand over to AI. During that gap, usage could grow much faster than hardware orders.
+
+That’s why, when a company rolls out AI for customer support, I’d like to know how many refunds it handled all the way through last month, and whether the company is paying for it again this month.
